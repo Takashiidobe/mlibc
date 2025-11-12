@@ -1,0 +1,5 @@
+CompileFlags:
+  Add:
+    - -I/home/takashi/current/mlibc/build/lib
+    - -isystem/usr/m68k-unknown-linux-gnu/sys-root/usr/include
+  Arguments: [--query-driver=/usr/bin/m68k-unknown-linux-gnu-*]
