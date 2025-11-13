@@ -1,9 +1,8 @@
 #include <assert.h>
 
-static volatile int g_flag = 1;
-
+/* Confirms assert() leaves execution alone when the condition is true. */
 int main(void) {
-    int value = g_flag;
-    assert(value);
+    volatile int condition = 1;
+    assert(condition);
     return 0;
 }
