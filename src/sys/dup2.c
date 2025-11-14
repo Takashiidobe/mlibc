@@ -1,8 +1,23 @@
-#include <mlibc/sys.h>
+#include <errno.h>
+#include <fcntl.h>
 #include <unistd.h>
 
-#define __NR_dup2 63
-
 int dup2(int oldfd, int newfd) {
-  return (int)__mlibc_syscall2(__NR_dup2, oldfd, newfd);
+  if (newfd < 0) {
+    errno = EBADF;
+    return -1;
+  }
+
+  if (oldfd == newfd) {
+    if (fcntl(oldfd, F_GETFD) < 0) {
+      return -1;
+    }
+    return newfd;
+  }
+
+  if (close(newfd) < 0 && errno != EBADF) {
+    return -1;
+  }
+
+  return fcntl(oldfd, F_DUPFD, newfd);
 }

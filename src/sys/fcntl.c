@@ -1,8 +1,7 @@
 #include <fcntl.h>
 #include <mlibc/sys.h>
+#include <mlibc/syscall.h>
 #include <stdarg.h>
-
-#define __NR_fcntl 55
 
 static int command_needs_arg(int cmd) {
   switch (cmd) {
@@ -29,6 +28,6 @@ int fcntl(int fd, int cmd, ...) {
   }
   va_end(ap);
 
-  return (int)__mlibc_syscall3(__NR_fcntl, fd, cmd, arg);
+  long ret = __mlibc_syscall3(__NR_fcntl, fd, cmd, arg);
+  return (int)__mlibc_syscall_ret(ret);
 }
-

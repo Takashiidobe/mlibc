@@ -1,6 +1,8 @@
 #include <mlibc/sys.h>
+#include <mlibc/syscall.h>
 #include <unistd.h>
 
-#define __NR_fork 2
-
-pid_t fork(void) { return (pid_t)__mlibc_syscall1(__NR_fork, 0); }
+pid_t fork(void) {
+  long ret = __mlibc_syscall1(__NR_fork, 0);
+  return (pid_t)__mlibc_syscall_ret(ret);
+}

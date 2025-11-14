@@ -1,8 +1,18 @@
 #ifndef MLIBC_SYS_H
 #define MLIBC_SYS_H
 
+#include <errno.h>
+
 __attribute__((noreturn))
 void __mlibc_exit(int status);
+
+static inline long __mlibc_syscall_ret(long ret) {
+    if (ret < 0 && ret >= -4095) {
+        errno = (int)-ret;
+        return -1;
+    }
+    return ret;
+}
 
 static inline long __mlibc_syscall1(long number, long arg1) {
     register long d0 __asm__("d0") = number;

@@ -1,8 +1,7 @@
 #include <mlibc/sys.h>
+#include <mlibc/syscall.h>
 #include <stdarg.h>
 #include <sys/ioctl.h>
-
-#define __NR_ioctl 54
 
 int ioctl(int fd, unsigned long request, ...) {
   va_list ap;
@@ -12,6 +11,6 @@ int ioctl(int fd, unsigned long request, ...) {
   arg = va_arg(ap, unsigned long);
   va_end(ap);
 
-  return (int)__mlibc_syscall3(__NR_ioctl, fd, request, arg);
+  long ret = __mlibc_syscall3(__NR_ioctl, fd, request, arg);
+  return (int)__mlibc_syscall_ret(ret);
 }
-
