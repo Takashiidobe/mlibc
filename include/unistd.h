@@ -14,8 +14,12 @@ pid_t fork(void);
 int kill(pid_t pid, int sig);
 int unlink(const char *pathname);
 int link(const char *oldpath, const char *newpath);
+int symlink(const char *target, const char *linkpath);
+ssize_t readlink(const char *restrict path, char *restrict buf, size_t bufsiz);
+int rename(const char *oldpath, const char *newpath);
 int rmdir(const char *pathname);
 int chdir(const char *path);
+char *getcwd(char *buf, size_t size);
 int access(const char *pathname, int mode);
 int chmod(const char *pathname, mode_t mode);
 pid_t getpid(void);
@@ -30,6 +34,8 @@ int execve(const char *pathname, char *const argv[], char *const envp[]);
 off_t lseek(int fd, off_t offset, int whence);
 int truncate(const char *path, off_t length);
 int ftruncate(int fd, off_t length);
+unsigned int sleep(unsigned int seconds);
+int usleep(useconds_t usec);
 
 #define SEEK_SET 0
 #define SEEK_CUR 1

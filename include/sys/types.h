@@ -14,5 +14,6 @@ typedef unsigned long long dev_t;
 typedef unsigned int nlink_t;
 typedef long blksize_t;
 typedef long blkcnt_t;
+typedef unsigned int useconds_t;
 
 #endif /* _SYS_TYPES_H */
